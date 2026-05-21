@@ -1,0 +1,72 @@
+<!-- HERO -->
+<section class="px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12"
+  style="background:linear-gradient(135deg,#0f0e17 0%,#1a1040 100%);position:relative;overflow:hidden">
+  <div style="position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(108,71,255,0.3) 0%,transparent 70%);top:-100px;right:-100px;border-radius:50%"></div>
+
+  <div class="max-w-xl w-full" style="position:relative;z-index:1">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-purple-300 text-sm font-medium mb-5 sm:mb-6"
+         style="background:rgba(108,71,255,0.2);border:1px solid rgba(108,71,255,0.4)">
+      🎓 Online Learning Platform
+    </div>
+    <h1 class="font-black text-3xl sm:text-4xl lg:text-5xl text-white leading-tight mb-4 sm:mb-5" style="font-family:'Syne',sans-serif">
+      Learn Skills That <span style="color:#ff6b35">Matter</span> Today
+    </h1>
+    <p class="text-gray-400 text-base sm:text-lg leading-relaxed mb-7 sm:mb-9">
+      Join thousands of students mastering programming, design, marketing and business with world-class instructors.
+    </p>
+    <div class="flex flex-wrap gap-3 sm:gap-4">
+      <a routerLink="/courses"
+         class="px-6 sm:px-8 py-3 sm:py-3.5 bg-purple-600 text-white rounded-xl font-bold text-sm sm:text-base hover:bg-purple-700 transition-all hover:-translate-y-0.5">
+        Explore Courses
+      </a>
+      <a routerLink="/about"
+         class="px-6 sm:px-8 py-3 sm:py-3.5 text-white rounded-xl font-semibold text-sm sm:text-base transition-all hover:bg-white/10"
+         style="border:2px solid rgba(255,255,255,0.2)">
+        Learn More
+      </a>
+    </div>
+    <div class="flex gap-6 sm:gap-8 mt-8 sm:mt-12">
+      <div>
+        <div class="font-black text-2xl sm:text-3xl text-white" style="font-family:'Syne',sans-serif">10+</div>
+        <div class="text-gray-500 text-xs sm:text-sm">Courses</div>
+      </div>
+      <div>
+        <div class="font-black text-2xl sm:text-3xl text-white" style="font-family:'Syne',sans-serif">5</div>
+        <div class="text-gray-500 text-xs sm:text-sm">Categories</div>
+      </div>
+      <div>
+        <div class="font-black text-2xl sm:text-3xl text-white" style="font-family:'Syne',sans-serif">3</div>
+        <div class="text-gray-500 text-xs sm:text-sm">Instructors</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- progress card — hidden on small screens -->
+  <div class="hidden lg:block" style="position:relative;z-index:1;flex-shrink:0">
+    <div class="rounded-2xl p-7 w-72"
+         style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(20px)">
+      <div class="font-bold text-white text-base mb-4" style="font-family:'Syne',sans-serif">📊 Student Progress</div>
+      <div class="mb-3">
+        <div class="flex justify-between text-gray-400 text-xs mb-1.5"><span>Angular Complete Guide</span><span>75%</span></div>
+        <div class="h-1.5 rounded-full" style="background:rgba(255,255,255,0.1)">
+          <div class="h-full rounded-full" style="width:75%;background:#6c47ff"></div>
+        </div>
+      </div>
+      <div class="mb-3">
+        <div class="flex justify-between text-gray-400 text-xs mb-1.5"><span>UI/UX Design Mastery</span><span>40%</span></div>
+        <div class="h-1.5 rounded-full" style="background:rgba(255,255,255,0.1)">
+          <div class="h-full rounded-full" style="width:40%;background:#ff6b35"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-gray-400 text-xs mb-1.5"><span>Python for Beginners</span><span>90%</span></div>
+        <div class="h-1.5 rounded-full" style="background:rgba(255,255,255,0.1)">
+          <div class="h-full rounded-full" style="width:90%;background:#10b981"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTORS -->
+<app-student />

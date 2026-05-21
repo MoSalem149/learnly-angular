@@ -1,0 +1,119 @@
+<section class="px-4 sm:px-8 lg:px-12 py-8 sm:py-10 bg-white min-h-screen">
+  <div class="max-w-xl mx-auto">
+    <h2 class="font-black text-2xl sm:text-3xl text-gray-900 mb-6 sm:mb-8" style="font-family:'Syne',sans-serif">
+      {{ courseId ? 'Edit Course' : 'Add New Course' }}
+    </h2>
+
+    @if (successMessage) {
+      <div class="mb-4 p-3 rounded-xl bg-green-100 text-green-700 font-semibold text-sm">
+        ✅ {{ successMessage }}
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="mb-4 p-3 rounded-xl bg-red-100 text-red-700 font-semibold text-sm">
+        ⚠️ {{ errorMessage }}
+      </div>
+    }
+
+    @if (isLoading) {
+      <div class="flex items-center justify-center py-20">
+        <div class="text-center">
+          <div class="w-10 h-10 rounded-full border-4 border-purple-200 border-t-purple-600 animate-spin mx-auto mb-3"></div>
+          <p class="text-gray-400 text-sm font-medium">Loading course data...</p>
+        </div>
+      </div>
+    } @else {
+      <form (ngSubmit)="onSubmit()" #courseForm="ngForm" class="flex flex-col gap-4">
+
+        <div>
+          <label class="text-sm font-semibold text-gray-600 mb-1 block">Course Title</label>
+          <input type="text" name="title" [(ngModel)]="course.title"
+                 required minlength="3" #titleRef="ngModel"
+                 class="w-full p-3 rounded-xl border-2 border-gray-200 outline-none focus:border-purple-500 text-sm"
+                 placeholder="e.g. Angular Fundamentals" />
+          @if (titleRef.invalid && titleRef.touched) {
+            @if (titleRef.hasError('required')) {
+              <p class="text-red-500 text-xs mt-1">Title is required</p>
+            }
+            @if (titleRef.hasError('minlength')) {
+              <p class="text-red-500 text-xs mt-1">Title must be at least 3 characters</p>
+            }
+          }
+        </div>
+
+        <div>
+          <label class="text-sm font-semibold text-gray-600 mb-1 block">Instructor</label>
+          <input type="text" name="instructor" [(ngModel)]="course.instructor"
+                 required #instructorRef="ngModel"
+                 class="w-full p-3 rounded-xl border-2 border-gray-200 outline-none focus:border-purple-500 text-sm"
+                 placeholder="e.g. Ahmed Ali" />
+          @if (instructorRef.invalid && instructorRef.touched) {
+            <p class="text-red-500 text-xs mt-1">Instructor is required</p>
+          }
+        </div>
+
+        <div>
+          <label class="text-sm font-semibold text-gray-600 mb-1 block">Price ($)</label>
+          <input type="number" name="price" [(ngModel)]="course.price"
+                 required min="0" #priceRef="ngModel"
+                 class="w-full p-3 rounded-xl border-2 border-gray-200 outline-none focus:border-purple-500 text-sm"
+                 placeholder="e.g. 299" />
+          @if (priceRef.invalid && priceRef.touched) {
+            <p class="text-red-500 text-xs mt-1">Valid price is required</p>
+          }
+        </div>
+
+        <div>
+          <label class="text-sm font-semibold text-gray-600 mb-1 block">Seats</label>
+          <input type="number" name="seats" [(ngModel)]="course.seats"
+                 required min="0" #seatsRef="ngModel"
+                 class="w-full p-3 rounded-xl border-2 border-gray-200 outline-none focus:border-purple-500 text-sm"
+                 placeholder="e.g. 10" />
+          @if (seatsRef.invalid && seatsRef.touched) {
+            <p class="text-red-500 text-xs mt-1">Valid seat count is required</p>
+          }
+        </div>
+
+        <div>
+          <label class="text-sm font-semibold text-gray-600 mb-1 block">
+            Image URL <span class="text-gray-400 font-normal">(optional — auto-image used if empty)</span>
+          </label>
+          <input type="text" name="image" [(ngModel)]="course.image"
+                 class="w-full p-3 rounded-xl border-2 border-gray-200 outline-none focus:border-purple-500 text-sm"
+                 placeholder="Leave empty to use auto-image" />
+        </div>
+
+        <div>
+          <label class="text-sm font-semibold text-gray-600 mb-1 block">Category</label>
+          <select name="catId" [(ngModel)]="course.catId"
+                  required #catRef="ngModel"
+                  (ngModelChange)="onCategoryChange()"
+                  class="w-full p-3 rounded-xl border-2 border-gray-200 outline-none focus:border-purple-500 text-sm">
+            <option value="" disabled>-- Select Category --</option>
+            @for (cat of categories(); track cat.id || $index) {
+              <option [value]="cat.id">{{ cat.name }}</option>
+            }
+          </select>
+          @if (catRef.invalid && catRef.touched) {
+            <p class="text-red-500 text-xs mt-1">Category is required</p>
+          }
+        </div>
+
+        <button type="submit"
+                [disabled]="courseForm.invalid || isSubmitting"
+                class="mt-2 py-3 rounded-xl font-bold text-white transition-all flex items-center justify-center gap-2"
+                [class]="(courseForm.invalid || isSubmitting)
+                  ? 'bg-gray-300 cursor-not-allowed'
+                  : 'bg-purple-600 hover:bg-purple-700 cursor-pointer'">
+          @if (isSubmitting) {
+            <div class="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin"></div>
+            {{ courseId ? 'Updating...' : 'Adding...' }}
+          } @else {
+            {{ courseId ? 'Update Course' : 'Add Course' }}
+          }
+        </button>
+      </form>
+    }
+  </div>
+</section>

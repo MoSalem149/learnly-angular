@@ -1,0 +1,34 @@
+<section class="px-4 sm:px-8 lg:px-12 py-12 sm:py-16 bg-white">
+  <div class="text-center mb-10 sm:mb-12">
+    <div class="inline-block bg-purple-100 text-purple-600 px-4 py-1 rounded-full text-sm font-semibold mb-3">
+      Our Team
+    </div>
+    <h2 class="font-black text-3xl sm:text-4xl text-gray-900 mb-3" style="font-family: 'Syne', sans-serif">
+      Meet the Instructors
+    </h2>
+    <p class="text-gray-500 text-base">Learn from industry experts and practitioners</p>
+  </div>
+  <div class="flex gap-4 sm:gap-6 justify-center flex-wrap">
+    @for (s of students; track s.id) {
+      <div
+        class="bg-white rounded-2xl p-6 sm:p-8 text-center w-full sm:w-48 lg:w-56 transition-all duration-300 hover:-translate-y-1"
+        style="box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06); border: 2px solid transparent"
+        onmouseover="this.style.borderColor = '#6c47ff'; this.style.boxShadow = '0 12px 32px rgba(108,71,255,0.15)';"
+        onmouseout="this.style.borderColor = 'transparent'; this.style.boxShadow = '0 4px 24px rgba(0,0,0,0.06)';"
+      >
+        <img
+          [src]="s.photoUrl"
+          [alt]="s.name"
+          class="w-16 h-16 sm:w-20 sm:h-20 rounded-full mx-auto mb-4 object-cover"
+          style="border: 3px solid #ede9ff"
+        />
+        <div class="font-bold text-gray-900 text-base mb-1" style="font-family: 'Syne', sans-serif">
+          {{ s.name }}
+        </div>
+        <div class="inline-block bg-purple-50 text-purple-600 text-xs px-3 py-1 rounded-full font-medium">
+          {{ s.role }}
+        </div>
+      </div>
+    }
+  </div>
+</section>
